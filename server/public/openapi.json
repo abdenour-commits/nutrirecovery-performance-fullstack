@@ -1,0 +1,6860 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NutriRecovery Performance API",
+    "description": "NutriRecovery Performance (BetterFit) Backend API — Digital platform for football muscle recovery protocols, tailored sports nutrition, performance lab tracking, sleep & readiness scoring, early fatigue warnings, coach/player/specialist dashboards, and Supplement Intelligence with Supabase DB auto-mapping.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/auth/token/dev": {
+      "post": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "Issue local Supabase-compatible JWT (dev/test only)",
+        "operationId": "issue_dev_token_api_v1_auth_token_dev_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DevTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/profiles": {
+      "post": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "Create user profile",
+        "operationId": "create_profile_api_v1_auth_profiles_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "Get authenticated user's profile",
+        "operationId": "get_me_api_v1_auth_me_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "Update own profile",
+        "operationId": "update_me_api_v1_auth_me_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/teams": {
+      "post": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "Create a football team",
+        "operationId": "create_team_api_v1_auth_teams_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "List teams",
+        "operationId": "list_teams_api_v1_auth_teams_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamRead"
+                  },
+                  "title": "Response List Teams Api V1 Auth Teams Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/seasons": {
+      "post": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "Create a team season",
+        "operationId": "create_season_api_v1_auth_seasons_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeasonCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeasonRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/memberships": {
+      "post": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "Assign a player to a team and season",
+        "operationId": "add_team_membership_api_v1_auth_memberships_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamMembershipCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamMembershipRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/teams/{team_id}/players": {
+      "get": {
+        "tags": [
+          "Auth, Profiles & Teams"
+        ],
+        "summary": "List players in a team",
+        "operationId": "list_team_players_api_v1_auth_teams__team_id__players_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Team Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProfileRead"
+                  },
+                  "title": "Response List Team Players Api V1 Auth Teams  Team Id  Players Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recovery/protocols": {
+      "get": {
+        "tags": [
+          "System 1: Muscle Recovery Protocols"
+        ],
+        "summary": "List muscle recovery protocols",
+        "operationId": "list_protocols_api_v1_recovery_protocols_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ProtocolCategory"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecoveryProtocolRead"
+                  },
+                  "title": "Response List Protocols Api V1 Recovery Protocols Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "System 1: Muscle Recovery Protocols"
+        ],
+        "summary": "Create custom recovery protocol (Coach / Specialist)",
+        "operationId": "create_protocol_api_v1_recovery_protocols_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecoveryProtocolCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoveryProtocolRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recovery/protocols/{protocol_id}": {
+      "patch": {
+        "tags": [
+          "System 1: Muscle Recovery Protocols"
+        ],
+        "summary": "Edit recovery protocol (Coach / Specialist)",
+        "operationId": "update_protocol_api_v1_recovery_protocols__protocol_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "protocol_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Protocol Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecoveryProtocolUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoveryProtocolRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recovery/prescriptions/daily": {
+      "post": {
+        "tags": [
+          "System 1: Muscle Recovery Protocols"
+        ],
+        "summary": "Generate personalized Daily Recovery Prescription (وصفة الاستشفاء اليومية)",
+        "operationId": "generate_daily_prescription_api_v1_recovery_prescriptions_daily_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyRecoveryPrescriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoveryPrescriptionRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recovery/prescriptions/{player_id}": {
+      "get": {
+        "tags": [
+          "System 1: Muscle Recovery Protocols"
+        ],
+        "summary": "List player's daily recovery prescriptions",
+        "operationId": "list_player_prescriptions_api_v1_recovery_prescriptions__player_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecoveryPrescriptionRead"
+                  },
+                  "title": "Response List Player Prescriptions Api V1 Recovery Prescriptions  Player Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recovery/prescriptions/{prescription_id}/complete": {
+      "post": {
+        "tags": [
+          "System 1: Muscle Recovery Protocols"
+        ],
+        "summary": "Mark a daily recovery prescription as completed",
+        "operationId": "complete_prescription_api_v1_recovery_prescriptions__prescription_id__complete_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "prescription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prescription Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoveryPrescriptionRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/profiles/{player_id}": {
+      "put": {
+        "tags": [
+          "System 2: Sports Nutrition & Hydration"
+        ],
+        "summary": "Create or update editable player nutrition profile (Player or Coach)",
+        "operationId": "upsert_nutrition_profile_api_v1_nutrition_profiles__player_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NutritionProfileUpsert"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NutritionProfileRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "System 2: Sports Nutrition & Hydration"
+        ],
+        "summary": "Get player's nutrition profile",
+        "operationId": "get_nutrition_profile_api_v1_nutrition_profiles__player_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NutritionProfileRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/plans/generate": {
+      "post": {
+        "tags": [
+          "System 2: Sports Nutrition & Hydration"
+        ],
+        "summary": "Session-Based Nutrition Assistant (المساعد الغذائي حسب الحصة)",
+        "operationId": "generate_nutrition_plan_api_v1_nutrition_plans_generate_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateNutritionPlanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NutritionPlanRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/plans/{plan_id}": {
+      "patch": {
+        "tags": [
+          "System 2: Sports Nutrition & Hydration"
+        ],
+        "summary": "Coach / Specialist review and edit of nutrition recommendations",
+        "operationId": "coach_update_nutrition_plan_api_v1_nutrition_plans__plan_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Plan Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NutritionPlanCoachUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NutritionPlanRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/plans/{player_id}": {
+      "get": {
+        "tags": [
+          "System 2: Sports Nutrition & Hydration"
+        ],
+        "summary": "List player's nutrition plans",
+        "operationId": "list_player_plans_api_v1_nutrition_plans__player_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NutritionPlanRead"
+                  },
+                  "title": "Response List Player Plans Api V1 Nutrition Plans  Player Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/hydration": {
+      "post": {
+        "tags": [
+          "System 2: Sports Nutrition & Hydration"
+        ],
+        "summary": "Log daily fluid intake",
+        "operationId": "log_hydration_api_v1_nutrition_hydration_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HydrationLogCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HydrationLogRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/performance/sessions": {
+      "post": {
+        "tags": [
+          "System 3: Performance Lab & Season File"
+        ],
+        "summary": "Log training session and compute sRPE internal load (AU)",
+        "operationId": "log_training_session_api_v1_performance_sessions_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingSessionCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingSessionRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/performance/matches": {
+      "post": {
+        "tags": [
+          "System 3: Performance Lab & Season File"
+        ],
+        "summary": "Record match schedule & minutes",
+        "operationId": "create_match_api_v1_performance_matches_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/performance/tests": {
+      "post": {
+        "tags": [
+          "System 3: Performance Lab & Season File"
+        ],
+        "summary": "Record Digital Performance Lab test (vertical jump, 10m/20m sprint, strength, RPE, DOMS)",
+        "operationId": "record_performance_test_api_v1_performance_tests_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PerformanceTestCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerformanceTestRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/performance/videos": {
+      "post": {
+        "tags": [
+          "System 3: Performance Lab & Season File"
+        ],
+        "summary": "Register biomechanics / match video analysis",
+        "operationId": "create_video_analysis_api_v1_performance_videos_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoAnalysisCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoAnalysisRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/performance/season-file/{player_id}": {
+      "get": {
+        "tags": [
+          "System 3: Performance Lab & Season File"
+        ],
+        "summary": "Get Player's Digital Season File (الملف الرقمي للموسم)",
+        "operationId": "get_season_digital_file_api_v1_performance_season_file__player_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "season_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Season Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeasonDigitalFile"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wellness/checkins": {
+      "post": {
+        "tags": [
+          "System 4: Sleep, Daily Readiness & Fatigue Warnings"
+        ],
+        "summary": "Submit morning check-in (08:00), compute Smart Readiness Score & trigger Early Fatigue Warning",
+        "operationId": "submit_daily_checkin_api_v1_wellness_checkins_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyCheckinCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckinWithAlertsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wellness/checkins/{player_id}": {
+      "get": {
+        "tags": [
+          "System 4: Sleep, Daily Readiness & Fatigue Warnings"
+        ],
+        "summary": "Get player's check-in & readiness history",
+        "operationId": "list_checkins_api_v1_wellness_checkins__player_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DailyCheckinRead"
+                  },
+                  "title": "Response List Checkins Api V1 Wellness Checkins  Player Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wellness/alerts/{player_id}": {
+      "get": {
+        "tags": [
+          "System 4: Sleep, Daily Readiness & Fatigue Warnings"
+        ],
+        "summary": "List Early Fatigue Warnings for a player",
+        "operationId": "list_fatigue_alerts_api_v1_wellness_alerts__player_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FatigueAlertRead"
+                  },
+                  "title": "Response List Fatigue Alerts Api V1 Wellness Alerts  Player Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wellness/alerts/{alert_id}/acknowledge": {
+      "post": {
+        "tags": [
+          "System 4: Sleep, Daily Readiness & Fatigue Warnings"
+        ],
+        "summary": "Coach/Specialist acknowledges a fatigue alert",
+        "operationId": "acknowledge_alert_api_v1_wellness_alerts__alert_id__acknowledge_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Alert Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FatigueAlertRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supplements": {
+      "get": {
+        "tags": [
+          "Module 4: BetterFit Supplement Intelligence"
+        ],
+        "summary": "List evidence-based sports supplements database",
+        "operationId": "list_supplements_api_v1_supplements_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mvp_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Filter to core MVP supplements (Whey, Creatine, Omega-3, Magnesium)",
+              "default": false,
+              "title": "Mvp Only"
+            },
+            "description": "Filter to core MVP supplements (Whey, Creatine, Omega-3, Magnesium)"
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SupplementRead"
+                  },
+                  "title": "Response List Supplements Api V1 Supplements Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supplements/{slug}/interactions": {
+      "get": {
+        "tags": [
+          "Module 4: BetterFit Supplement Intelligence"
+        ],
+        "summary": "Check known drug/condition interactions for a supplement",
+        "operationId": "list_supplement_interactions_api_v1_supplements__slug__interactions_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SupplementInteractionRead"
+                  },
+                  "title": "Response List Supplement Interactions Api V1 Supplements  Slug  Interactions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supplements/smart-dosage-time": {
+      "post": {
+        "tags": [
+          "Module 4: BetterFit Supplement Intelligence"
+        ],
+        "summary": "Smart Dosage Time Engine: personalized dose, loading protocol, schedule & scientific references",
+        "operationId": "run_smart_dosage_time_engine_api_v1_supplements_smart_dosage_time_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmartDosageTimeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartDosageTimeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supplements/assessments": {
+      "post": {
+        "tags": [
+          "Module 4: BetterFit Supplement Intelligence"
+        ],
+        "summary": "Run Supplement Necessity Assessment & Medication Interaction Checker",
+        "operationId": "create_supplement_assessment_api_v1_supplements_assessments_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplementAssessmentCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplementAssessmentRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supplements/plans": {
+      "post": {
+        "tags": [
+          "Module 4: BetterFit Supplement Intelligence"
+        ],
+        "summary": "Assign active supplement plan to a player (Coach / Specialist)",
+        "operationId": "assign_player_supplement_plan_api_v1_supplements_plans_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayerSupplementPlanCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerSupplementPlanRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supplements/plans/{player_id}": {
+      "get": {
+        "tags": [
+          "Module 4: BetterFit Supplement Intelligence"
+        ],
+        "summary": "List active supplement plans for a player",
+        "operationId": "list_player_supplement_plans_api_v1_supplements_plans__player_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlayerSupplementPlanRead"
+                  },
+                  "title": "Response List Player Supplement Plans Api V1 Supplements Plans  Player Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/player/{player_id}": {
+      "get": {
+        "tags": [
+          "System 5: Player, Coach & Specialist Dashboards"
+        ],
+        "summary": "Player Dashboard (program, recovery, readiness, hydration)",
+        "operationId": "get_player_dashboard_api_v1_dashboard_player__player_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerDashboardResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/coach/{team_id}": {
+      "get": {
+        "tags": [
+          "System 5: Player, Coach & Specialist Dashboards"
+        ],
+        "summary": "Coach Dashboard: player cards, readiness & compliance rate",
+        "operationId": "get_coach_dashboard_api_v1_dashboard_coach__team_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Team Id"
+            }
+          },
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachDashboardResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/specialist": {
+      "get": {
+        "tags": [
+          "System 5: Player, Coach & Specialist Dashboards"
+        ],
+        "summary": "Specialist Dashboard: clinical reviews & critical fatigue alerts",
+        "operationId": "get_specialist_dashboard_api_v1_dashboard_specialist_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpecialistDashboardResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/pilot-evaluations": {
+      "post": {
+        "tags": [
+          "System 5: Player, Coach & Specialist Dashboards"
+        ],
+        "summary": "Record pilot study coach evaluation & platform effectiveness metrics",
+        "operationId": "create_pilot_evaluation_api_v1_dashboard_pilot_evaluations_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PilotEvaluationCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PilotEvaluationRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automap/verify": {
+      "get": {
+        "tags": [
+          "Supabase DB Auto-Mapping"
+        ],
+        "summary": "Verify parity between Supabase SQL migrations and SQLAlchemy ORM models",
+        "operationId": "verify_supabase_schema_mapping_api_v1_automap_verify_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Verify Supabase Schema Mapping Api V1 Automap Verify Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automap/reflect": {
+      "get": {
+        "tags": [
+          "Supabase DB Auto-Mapping"
+        ],
+        "summary": "Inspect live database tables via SQLAlchemy automap_base reflection",
+        "operationId": "reflect_database_tables_api_v1_automap_reflect_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Dev-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Reflect Database Tables Api V1 Automap Reflect Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automap/typescript-types": {
+      "get": {
+        "tags": [
+          "Supabase DB Auto-Mapping"
+        ],
+        "summary": "Generate Next.js / Supabase TypeScript Database types on the fly",
+        "operationId": "get_generated_typescript_types_api_v1_automap_typescript_types_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Get Generated Typescript Types Api V1 Automap Typescript Types Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Healthcheck",
+        "operationId": "healthcheck_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Healthcheck Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlertSeverity": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "title": "AlertSeverity"
+      },
+      "AthleticGoal": {
+        "type": "string",
+        "enum": [
+          "performance",
+          "muscle_gain",
+          "fat_loss",
+          "recovery",
+          "maintenance"
+        ],
+        "title": "AthleticGoal"
+      },
+      "CheckinWithAlertsResponse": {
+        "properties": {
+          "checkin": {
+            "$ref": "#/components/schemas/DailyCheckinRead"
+          },
+          "triggered_alert": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FatigueAlertRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coach_decision_hint": {
+            "type": "string",
+            "title": "Coach Decision Hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checkin",
+          "coach_decision_hint"
+        ],
+        "title": "CheckinWithAlertsResponse"
+      },
+      "CoachDashboardResponse": {
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "team_name": {
+            "type": "string",
+            "title": "Team Name"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "total_players": {
+            "type": "integer",
+            "title": "Total Players"
+          },
+          "checkin_compliance_rate": {
+            "type": "number",
+            "title": "Checkin Compliance Rate"
+          },
+          "average_readiness_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Readiness Score"
+          },
+          "players_needing_attention": {
+            "type": "integer",
+            "title": "Players Needing Attention"
+          },
+          "player_cards": {
+            "items": {
+              "$ref": "#/components/schemas/CoachPlayerCard"
+            },
+            "type": "array",
+            "title": "Player Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "team_id",
+          "team_name",
+          "date",
+          "total_players",
+          "checkin_compliance_rate",
+          "players_needing_attention",
+          "player_cards"
+        ],
+        "title": "CoachDashboardResponse"
+      },
+      "CoachPlayerCard": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position"
+          },
+          "jersey_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jersey Number"
+          },
+          "latest_readiness_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Readiness Score"
+          },
+          "readiness_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReadinessStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sleep_hours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Hours"
+          },
+          "hydration_progress_pct": {
+            "type": "number",
+            "title": "Hydration Progress Pct"
+          },
+          "weekly_load_au": {
+            "type": "number",
+            "title": "Weekly Load Au"
+          },
+          "open_alert_severity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AlertSeverity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "match_starter_recommendation": {
+            "type": "string",
+            "title": "Match Starter Recommendation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "full_name",
+          "hydration_progress_pct",
+          "weekly_load_au",
+          "match_starter_recommendation"
+        ],
+        "title": "CoachPlayerCard"
+      },
+      "DailyCheckinCreate": {
+        "properties": {
+          "player_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Player Id"
+          },
+          "checkin_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin Date"
+          },
+          "checkin_time": {
+            "type": "string",
+            "format": "time",
+            "title": "Checkin Time"
+          },
+          "sleep_hours": {
+            "type": "number",
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Sleep Hours"
+          },
+          "sleep_quality": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Sleep Quality"
+          },
+          "fatigue_score": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Fatigue Score",
+            "description": "1 = fresh, 10 = extreme fatigue"
+          },
+          "doms_score": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Doms Score",
+            "description": "1 = no soreness, 10 = severe muscle soreness"
+          },
+          "hydration_score": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Hydration Score",
+            "default": 7
+          },
+          "stress_score": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Stress Score",
+            "default": 3
+          },
+          "mood_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mood Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sleep_hours",
+          "sleep_quality",
+          "fatigue_score",
+          "doms_score"
+        ],
+        "title": "DailyCheckinCreate"
+      },
+      "DailyCheckinRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "checkin_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin Date"
+          },
+          "checkin_time": {
+            "type": "string",
+            "format": "time",
+            "title": "Checkin Time"
+          },
+          "sleep_hours": {
+            "type": "number",
+            "title": "Sleep Hours"
+          },
+          "sleep_quality": {
+            "type": "integer",
+            "title": "Sleep Quality"
+          },
+          "fatigue_score": {
+            "type": "integer",
+            "title": "Fatigue Score"
+          },
+          "doms_score": {
+            "type": "integer",
+            "title": "Doms Score"
+          },
+          "hydration_score": {
+            "type": "integer",
+            "title": "Hydration Score"
+          },
+          "stress_score": {
+            "type": "integer",
+            "title": "Stress Score"
+          },
+          "mood_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mood Notes"
+          },
+          "readiness_score": {
+            "type": "number",
+            "title": "Readiness Score"
+          },
+          "readiness_status": {
+            "$ref": "#/components/schemas/ReadinessStatus"
+          },
+          "readiness_breakdown": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Readiness Breakdown"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "checkin_date",
+          "checkin_time",
+          "sleep_hours",
+          "sleep_quality",
+          "fatigue_score",
+          "doms_score",
+          "hydration_score",
+          "stress_score",
+          "readiness_score",
+          "readiness_status",
+          "readiness_breakdown",
+          "created_at"
+        ],
+        "title": "DailyCheckinRead"
+      },
+      "DailyRecoveryPrescriptionRequest": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "prescription_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Prescription Date"
+          },
+          "session_intensity": {
+            "$ref": "#/components/schemas/SessionIntensity",
+            "default": "high"
+          },
+          "is_match_day_plus_one": {
+            "type": "boolean",
+            "title": "Is Match Day Plus One",
+            "default": false
+          },
+          "coach_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id"
+        ],
+        "title": "DailyRecoveryPrescriptionRequest"
+      },
+      "DevTokenRequest": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Id",
+            "description": "Profile UUID to issue a local Supabase-compatible JWT for testing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id"
+        ],
+        "title": "DevTokenRequest"
+      },
+      "EvidenceGrade": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "title": "EvidenceGrade"
+      },
+      "FatigueAlertRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "checkin_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkin Id"
+          },
+          "alert_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Alert Date"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/AlertSeverity"
+          },
+          "trigger_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Trigger Reasons"
+          },
+          "acwr_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acwr Ratio"
+          },
+          "recommended_action": {
+            "type": "string",
+            "title": "Recommended Action"
+          },
+          "acknowledged_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged By"
+          },
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "alert_date",
+          "severity",
+          "trigger_reasons",
+          "recommended_action",
+          "created_at"
+        ],
+        "title": "FatigueAlertRead"
+      },
+      "FootballPosition": {
+        "type": "string",
+        "enum": [
+          "GK",
+          "CB",
+          "FB",
+          "CDM",
+          "CM",
+          "CAM",
+          "WINGER",
+          "ST"
+        ],
+        "title": "FootballPosition"
+      },
+      "GenerateNutritionPlanRequest": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "plan_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Plan Date"
+          },
+          "session_type": {
+            "$ref": "#/components/schemas/SessionIntensity",
+            "default": "moderate"
+          },
+          "session_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Time"
+          },
+          "match_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Time"
+          },
+          "coach_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id"
+        ],
+        "title": "GenerateNutritionPlanRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HydrationLogCreate": {
+        "properties": {
+          "player_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Player Id"
+          },
+          "amount_ml": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Amount Ml"
+          },
+          "beverage_type": {
+            "type": "string",
+            "title": "Beverage Type",
+            "default": "water"
+          },
+          "electrolytes_included": {
+            "type": "boolean",
+            "title": "Electrolytes Included",
+            "default": false
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amount_ml"
+        ],
+        "title": "HydrationLogCreate"
+      },
+      "HydrationLogRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "logged_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Logged At"
+          },
+          "amount_ml": {
+            "type": "integer",
+            "title": "Amount Ml"
+          },
+          "beverage_type": {
+            "type": "string",
+            "title": "Beverage Type"
+          },
+          "electrolytes_included": {
+            "type": "boolean",
+            "title": "Electrolytes Included"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "logged_at",
+          "amount_ml",
+          "beverage_type",
+          "electrolytes_included"
+        ],
+        "title": "HydrationLogRead"
+      },
+      "MatchCreate": {
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "opponent": {
+            "type": "string",
+            "title": "Opponent"
+          },
+          "match_datetime": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Match Datetime"
+          },
+          "is_home": {
+            "type": "boolean",
+            "title": "Is Home",
+            "default": true
+          },
+          "competition": {
+            "type": "string",
+            "title": "Competition",
+            "default": "League"
+          },
+          "minutes_played_by_player": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Minutes Played By Player"
+          }
+        },
+        "type": "object",
+        "required": [
+          "team_id",
+          "opponent",
+          "match_datetime"
+        ],
+        "title": "MatchCreate"
+      },
+      "MatchRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "opponent": {
+            "type": "string",
+            "title": "Opponent"
+          },
+          "match_datetime": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Match Datetime"
+          },
+          "is_home": {
+            "type": "boolean",
+            "title": "Is Home"
+          },
+          "competition": {
+            "type": "string",
+            "title": "Competition"
+          },
+          "minutes_played_by_player": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Minutes Played By Player"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "team_id",
+          "opponent",
+          "match_datetime",
+          "is_home",
+          "competition",
+          "minutes_played_by_player",
+          "created_at"
+        ],
+        "title": "MatchRead"
+      },
+      "NutritionPlanCoachUpdate": {
+        "properties": {
+          "total_calories": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 7000.0,
+                "minimum": 1200.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Calories"
+          },
+          "carbs_g": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1200.0,
+                "minimum": 50.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "protein_g": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 400.0,
+                "minimum": 40.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein G"
+          },
+          "fat_g": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 300.0,
+                "minimum": 20.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat G"
+          },
+          "hydration_target_ml": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000.0,
+                "minimum": 1000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hydration Target Ml"
+          },
+          "meal_recommendations": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal Recommendations"
+          },
+          "coach_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Notes"
+          }
+        },
+        "type": "object",
+        "title": "NutritionPlanCoachUpdate"
+      },
+      "NutritionPlanRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "plan_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Plan Date"
+          },
+          "session_type": {
+            "$ref": "#/components/schemas/SessionIntensity"
+          },
+          "session_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Time"
+          },
+          "match_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Time"
+          },
+          "total_calories": {
+            "type": "integer",
+            "title": "Total Calories"
+          },
+          "carbs_g": {
+            "type": "integer",
+            "title": "Carbs G"
+          },
+          "protein_g": {
+            "type": "integer",
+            "title": "Protein G"
+          },
+          "fat_g": {
+            "type": "integer",
+            "title": "Fat G"
+          },
+          "hydration_target_ml": {
+            "type": "integer",
+            "title": "Hydration Target Ml"
+          },
+          "meal_recommendations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Meal Recommendations"
+          },
+          "coach_modified": {
+            "type": "boolean",
+            "title": "Coach Modified"
+          },
+          "coach_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Notes"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "plan_date",
+          "session_type",
+          "total_calories",
+          "carbs_g",
+          "protein_g",
+          "fat_g",
+          "hydration_target_ml",
+          "meal_recommendations",
+          "coach_modified",
+          "created_at"
+        ],
+        "title": "NutritionPlanRead"
+      },
+      "NutritionProfileRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "managed_by_coach_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Managed By Coach Id"
+          },
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "weight_kg": {
+            "type": "number",
+            "title": "Weight Kg"
+          },
+          "height_cm": {
+            "type": "number",
+            "title": "Height Cm"
+          },
+          "position": {
+            "$ref": "#/components/schemas/FootballPosition"
+          },
+          "weekly_sessions": {
+            "type": "integer",
+            "title": "Weekly Sessions"
+          },
+          "training_load_start_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Load Start Date"
+          },
+          "training_phase": {
+            "$ref": "#/components/schemas/TrainingPhase"
+          },
+          "next_match_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Match At"
+          },
+          "athletic_goal": {
+            "$ref": "#/components/schemas/AthleticGoal"
+          },
+          "dietary_habits": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dietary Habits"
+          },
+          "food_preferences": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Food Preferences"
+          },
+          "allergies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allergies"
+          },
+          "daily_calorie_target": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Calorie Target"
+          },
+          "carbs_target_g": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs Target G"
+          },
+          "protein_target_g": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein Target G"
+          },
+          "fat_target_g": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat Target G"
+          },
+          "hydration_target_ml": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hydration Target Ml"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "age",
+          "weight_kg",
+          "height_cm",
+          "position",
+          "weekly_sessions",
+          "training_phase",
+          "athletic_goal",
+          "food_preferences",
+          "allergies",
+          "updated_at"
+        ],
+        "title": "NutritionProfileRead"
+      },
+      "NutritionProfileUpsert": {
+        "properties": {
+          "age": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 12.0,
+            "title": "Age"
+          },
+          "weight_kg": {
+            "type": "number",
+            "exclusiveMaximum": 200.0,
+            "exclusiveMinimum": 30.0,
+            "title": "Weight Kg"
+          },
+          "height_cm": {
+            "type": "number",
+            "exclusiveMaximum": 230.0,
+            "exclusiveMinimum": 120.0,
+            "title": "Height Cm"
+          },
+          "position": {
+            "$ref": "#/components/schemas/FootballPosition",
+            "default": "CM"
+          },
+          "weekly_sessions": {
+            "type": "integer",
+            "maximum": 21.0,
+            "minimum": 0.0,
+            "title": "Weekly Sessions",
+            "default": 5
+          },
+          "training_load_start_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Load Start Date"
+          },
+          "training_phase": {
+            "$ref": "#/components/schemas/TrainingPhase",
+            "default": "in_season"
+          },
+          "next_match_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Match At"
+          },
+          "athletic_goal": {
+            "$ref": "#/components/schemas/AthleticGoal",
+            "default": "performance"
+          },
+          "dietary_habits": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dietary Habits"
+          },
+          "food_preferences": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Food Preferences"
+          },
+          "allergies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allergies"
+          }
+        },
+        "type": "object",
+        "required": [
+          "age",
+          "weight_kg",
+          "height_cm"
+        ],
+        "title": "NutritionProfileUpsert"
+      },
+      "PerformanceTestCreate": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "tested_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Tested At"
+          },
+          "vertical_jump_cm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 120.0,
+                "exclusiveMinimum": 10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vertical Jump Cm"
+          },
+          "sprint_10m_sec": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 5.0,
+                "exclusiveMinimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint 10M Sec"
+          },
+          "sprint_20m_sec": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 8.0,
+                "exclusiveMinimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint 20M Sec"
+          },
+          "strength_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength Score"
+          },
+          "rpe": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rpe"
+          },
+          "doms": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doms"
+          },
+          "sleep_quality": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Quality"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id"
+        ],
+        "title": "PerformanceTestCreate"
+      },
+      "PerformanceTestRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "recorded_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded By"
+          },
+          "tested_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Tested At"
+          },
+          "vertical_jump_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vertical Jump Cm"
+          },
+          "sprint_10m_sec": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint 10M Sec"
+          },
+          "sprint_20m_sec": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint 20M Sec"
+          },
+          "strength_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength Score"
+          },
+          "rpe": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rpe"
+          },
+          "doms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doms"
+          },
+          "sleep_quality": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Quality"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "tested_at"
+        ],
+        "title": "PerformanceTestRead"
+      },
+      "PilotEvaluationCreate": {
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "evaluation_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Evaluation Date"
+          },
+          "coach_time_saved_minutes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Coach Time Saved Minutes"
+          },
+          "player_adherence_rate": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Player Adherence Rate"
+          },
+          "pre_match_decisions_improved": {
+            "type": "boolean",
+            "title": "Pre Match Decisions Improved",
+            "default": true
+          },
+          "technology_adoption_score": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Technology Adoption Score"
+          },
+          "coach_feedback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Feedback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "team_id",
+          "coach_time_saved_minutes",
+          "player_adherence_rate",
+          "technology_adoption_score"
+        ],
+        "title": "PilotEvaluationCreate"
+      },
+      "PilotEvaluationRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "evaluator_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluator Id"
+          },
+          "evaluation_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Evaluation Date"
+          },
+          "coach_time_saved_minutes": {
+            "type": "integer",
+            "title": "Coach Time Saved Minutes"
+          },
+          "player_adherence_rate": {
+            "type": "number",
+            "title": "Player Adherence Rate"
+          },
+          "pre_match_decisions_improved": {
+            "type": "boolean",
+            "title": "Pre Match Decisions Improved"
+          },
+          "technology_adoption_score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Technology Adoption Score"
+          },
+          "coach_feedback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Feedback"
+          },
+          "metrics_snapshot": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metrics Snapshot"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "evaluation_date",
+          "coach_time_saved_minutes",
+          "player_adherence_rate",
+          "pre_match_decisions_improved",
+          "metrics_snapshot",
+          "created_at"
+        ],
+        "title": "PilotEvaluationRead"
+      },
+      "PlayerDashboardResponse": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "today": {
+            "type": "string",
+            "format": "date",
+            "title": "Today"
+          },
+          "latest_checkin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DailyCheckinRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "today_hydration_ml": {
+            "type": "integer",
+            "title": "Today Hydration Ml"
+          },
+          "hydration_target_ml": {
+            "type": "integer",
+            "title": "Hydration Target Ml"
+          },
+          "today_nutrition_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NutritionPlanRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "today_recovery_prescription": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecoveryPrescriptionRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "active_supplements": {
+            "items": {
+              "$ref": "#/components/schemas/PlayerSupplementPlanRead"
+            },
+            "type": "array",
+            "title": "Active Supplements"
+          },
+          "open_fatigue_alerts": {
+            "items": {
+              "$ref": "#/components/schemas/FatigueAlertRead"
+            },
+            "type": "array",
+            "title": "Open Fatigue Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "full_name",
+          "today",
+          "today_hydration_ml",
+          "hydration_target_ml",
+          "active_supplements",
+          "open_fatigue_alerts"
+        ],
+        "title": "PlayerDashboardResponse"
+      },
+      "PlayerSupplementPlanCreate": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "supplement_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Supplement Id"
+          },
+          "assessment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessment Id"
+          },
+          "calculated_dose": {
+            "type": "string",
+            "title": "Calculated Dose"
+          },
+          "administration_method": {
+            "type": "string",
+            "title": "Administration Method"
+          },
+          "loading_phase_active": {
+            "type": "boolean",
+            "title": "Loading Phase Active",
+            "default": false
+          },
+          "scheduled_times": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Scheduled Times"
+          },
+          "duration_weeks": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Weeks",
+            "default": 8
+          },
+          "caution_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caution Flags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "supplement_id",
+          "calculated_dose",
+          "administration_method"
+        ],
+        "title": "PlayerSupplementPlanCreate"
+      },
+      "PlayerSupplementPlanRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "supplement_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Supplement Id"
+          },
+          "assessment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessment Id"
+          },
+          "prescribed_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prescribed By"
+          },
+          "calculated_dose": {
+            "type": "string",
+            "title": "Calculated Dose"
+          },
+          "administration_method": {
+            "type": "string",
+            "title": "Administration Method"
+          },
+          "loading_phase_active": {
+            "type": "boolean",
+            "title": "Loading Phase Active"
+          },
+          "scheduled_times": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Scheduled Times"
+          },
+          "duration_weeks": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Weeks"
+          },
+          "caution_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caution Flags"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "supplement_id",
+          "calculated_dose",
+          "administration_method",
+          "loading_phase_active",
+          "scheduled_times",
+          "caution_flags",
+          "is_active",
+          "created_at"
+        ],
+        "title": "PlayerSupplementPlanRead"
+      },
+      "ProfileCreate": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "full_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 2,
+            "title": "Full Name"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole",
+            "default": "player"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "preferred_language": {
+            "type": "string",
+            "title": "Preferred Language",
+            "description": "ar | fr | en",
+            "default": "fr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "full_name"
+        ],
+        "title": "ProfileCreate"
+      },
+      "ProfileRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "preferred_language": {
+            "type": "string",
+            "title": "Preferred Language"
+          },
+          "avatar_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatar Url"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "full_name",
+          "role",
+          "preferred_language",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ProfileRead"
+      },
+      "ProfileUpdate": {
+        "properties": {
+          "full_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "preferred_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred Language"
+          },
+          "avatar_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatar Url"
+          }
+        },
+        "type": "object",
+        "title": "ProfileUpdate"
+      },
+      "ProtocolCategory": {
+        "type": "string",
+        "enum": [
+          "high_intensity_session",
+          "post_match",
+          "strength_training",
+          "endurance_training",
+          "high_fatigue"
+        ],
+        "title": "ProtocolCategory"
+      },
+      "ReadinessStatus": {
+        "type": "string",
+        "enum": [
+          "optimal",
+          "moderate",
+          "caution",
+          "rest_recommended"
+        ],
+        "title": "ReadinessStatus"
+      },
+      "RecoveryPrescriptionRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "protocol_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol Id"
+          },
+          "prescribed_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prescribed By"
+          },
+          "prescription_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Prescription Date"
+          },
+          "readiness_score_snapshot": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Readiness Score Snapshot"
+          },
+          "sleep_target_hours": {
+            "type": "number",
+            "title": "Sleep Target Hours"
+          },
+          "hydration_target_ml": {
+            "type": "integer",
+            "title": "Hydration Target Ml"
+          },
+          "nutrition_focus": {
+            "type": "string",
+            "title": "Nutrition Focus"
+          },
+          "movement_recovery_plan": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Movement Recovery Plan"
+          },
+          "coach_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Notes"
+          },
+          "is_completed": {
+            "type": "boolean",
+            "title": "Is Completed"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "prescription_date",
+          "sleep_target_hours",
+          "hydration_target_ml",
+          "nutrition_focus",
+          "movement_recovery_plan",
+          "is_completed",
+          "created_at"
+        ],
+        "title": "RecoveryPrescriptionRead"
+      },
+      "RecoveryProtocolCreate": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Title"
+          },
+          "title_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title Ar"
+          },
+          "title_fr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title Fr"
+          },
+          "category": {
+            "$ref": "#/components/schemas/ProtocolCategory"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "maximum": 180.0,
+            "minimum": 5.0,
+            "title": "Duration Minutes",
+            "default": 30
+          },
+          "modalities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Modalities"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "hydration_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hydration Advice"
+          },
+          "nutrition_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nutrition Advice"
+          },
+          "sleep_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Advice"
+          },
+          "contraindications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contraindications"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "is_template": {
+            "type": "boolean",
+            "title": "Is Template",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "category",
+          "description"
+        ],
+        "title": "RecoveryProtocolCreate"
+      },
+      "RecoveryProtocolRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "title_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title Ar"
+          },
+          "title_fr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title Fr"
+          },
+          "category": {
+            "$ref": "#/components/schemas/ProtocolCategory"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration Minutes"
+          },
+          "modalities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Modalities"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "hydration_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hydration Advice"
+          },
+          "nutrition_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nutrition Advice"
+          },
+          "sleep_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Advice"
+          },
+          "contraindications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contraindications"
+          },
+          "is_template": {
+            "type": "boolean",
+            "title": "Is Template"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "category",
+          "description",
+          "duration_minutes",
+          "modalities",
+          "steps",
+          "contraindications",
+          "is_template",
+          "created_at"
+        ],
+        "title": "RecoveryProtocolRead"
+      },
+      "RecoveryProtocolUpdate": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "duration_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 180.0,
+                "minimum": 5.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Minutes"
+          },
+          "modalities": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modalities"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "hydration_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hydration Advice"
+          },
+          "nutrition_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nutrition Advice"
+          },
+          "sleep_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Advice"
+          },
+          "contraindications": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contraindications"
+          }
+        },
+        "type": "object",
+        "title": "RecoveryProtocolUpdate"
+      },
+      "SeasonCreate": {
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "2026-2027 Season"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "team_id",
+          "name",
+          "start_date",
+          "end_date"
+        ],
+        "title": "SeasonCreate"
+      },
+      "SeasonDigitalFile": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "total_sessions": {
+            "type": "integer",
+            "title": "Total Sessions"
+          },
+          "weekly_average_load_au": {
+            "type": "number",
+            "title": "Weekly Average Load Au"
+          },
+          "acwr_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acwr Ratio"
+          },
+          "latest_vertical_jump_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Vertical Jump Cm"
+          },
+          "best_sprint_10m_sec": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Sprint 10M Sec"
+          },
+          "best_sprint_20m_sec": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Sprint 20M Sec"
+          },
+          "latest_strength_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Strength Score"
+          },
+          "average_readiness_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Readiness Score"
+          },
+          "checkin_compliance_rate": {
+            "type": "number",
+            "title": "Checkin Compliance Rate"
+          },
+          "tests": {
+            "items": {
+              "$ref": "#/components/schemas/PerformanceTestRead"
+            },
+            "type": "array",
+            "title": "Tests"
+          },
+          "video_analyses": {
+            "items": {
+              "$ref": "#/components/schemas/VideoAnalysisRead"
+            },
+            "type": "array",
+            "title": "Video Analyses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "total_sessions",
+          "weekly_average_load_au",
+          "checkin_compliance_rate",
+          "tests",
+          "video_analyses"
+        ],
+        "title": "SeasonDigitalFile"
+      },
+      "SeasonRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "team_id",
+          "name",
+          "start_date",
+          "end_date",
+          "is_active",
+          "created_at"
+        ],
+        "title": "SeasonRead"
+      },
+      "SessionIntensity": {
+        "type": "string",
+        "enum": [
+          "low",
+          "moderate",
+          "high",
+          "match"
+        ],
+        "title": "SessionIntensity"
+      },
+      "SmartDosageTimeRequest": {
+        "properties": {
+          "supplement_slug": {
+            "type": "string",
+            "title": "Supplement Slug",
+            "examples": [
+              "creatine-monohydrate",
+              "whey-protein",
+              "magnesium",
+              "omega-3"
+            ]
+          },
+          "weight_kg": {
+            "type": "number",
+            "exclusiveMaximum": 200.0,
+            "exclusiveMinimum": 30.0,
+            "title": "Weight Kg"
+          },
+          "training_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Time",
+            "description": "HH:MM 24h local time",
+            "default": "17:00"
+          },
+          "match_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Time",
+            "description": "HH:MM 24h local time if match day"
+          },
+          "sleep_time": {
+            "type": "string",
+            "title": "Sleep Time",
+            "description": "HH:MM 24h local time",
+            "default": "23:00"
+          },
+          "include_loading_phase": {
+            "type": "boolean",
+            "title": "Include Loading Phase",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplement_slug",
+          "weight_kg"
+        ],
+        "title": "SmartDosageTimeRequest"
+      },
+      "SmartDosageTimeResponse": {
+        "properties": {
+          "supplement_name": {
+            "type": "string",
+            "title": "Supplement Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "suggested_dose": {
+            "type": "string",
+            "title": "Suggested Dose"
+          },
+          "administration_method": {
+            "type": "string",
+            "title": "Administration Method"
+          },
+          "requires_loading": {
+            "type": "boolean",
+            "title": "Requires Loading"
+          },
+          "loading_protocol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loading Protocol"
+          },
+          "scheduled_times": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Scheduled Times"
+          },
+          "studied_duration": {
+            "type": "string",
+            "title": "Studied Duration"
+          },
+          "caution_conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caution Conditions"
+          },
+          "evidence_grade": {
+            "$ref": "#/components/schemas/EvidenceGrade"
+          },
+          "scientific_references": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Scientific References"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplement_name",
+          "slug",
+          "suggested_dose",
+          "administration_method",
+          "requires_loading",
+          "scheduled_times",
+          "studied_duration",
+          "caution_conditions",
+          "evidence_grade",
+          "scientific_references"
+        ],
+        "title": "SmartDosageTimeResponse"
+      },
+      "SpecialistDashboardResponse": {
+        "properties": {
+          "pending_reviews_count": {
+            "type": "integer",
+            "title": "Pending Reviews Count"
+          },
+          "flagged_assessments": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Flagged Assessments"
+          },
+          "open_critical_alerts": {
+            "items": {
+              "$ref": "#/components/schemas/FatigueAlertRead"
+            },
+            "type": "array",
+            "title": "Open Critical Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pending_reviews_count",
+          "flagged_assessments",
+          "open_critical_alerts"
+        ],
+        "title": "SpecialistDashboardResponse"
+      },
+      "SupplementAssessmentCreate": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "age": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 12.0,
+            "title": "Age"
+          },
+          "weight_kg": {
+            "type": "number",
+            "exclusiveMaximum": 200.0,
+            "exclusiveMinimum": 30.0,
+            "title": "Weight Kg",
+            "default": 72.0
+          },
+          "sport_type": {
+            "type": "string",
+            "title": "Sport Type",
+            "default": "football"
+          },
+          "weekly_training_volume_hours": {
+            "type": "number",
+            "maximum": 40.0,
+            "minimum": 0.0,
+            "title": "Weekly Training Volume Hours"
+          },
+          "athletic_goal": {
+            "$ref": "#/components/schemas/AthleticGoal",
+            "default": "performance"
+          },
+          "current_diet_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Diet Summary"
+          },
+          "current_supplements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Current Supplements"
+          },
+          "allergies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allergies",
+            "examples": [
+              [
+                "cow_milk_allergy"
+              ]
+            ]
+          },
+          "medications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Medications",
+            "examples": [
+              [
+                "nsaids",
+                "anticoagulants"
+              ]
+            ]
+          },
+          "health_conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Health Conditions"
+          },
+          "blood_tests": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Blood Tests",
+            "description": "Optional biomarkers e.g. {'vitamin_d_ng_ml': 22.0, 'ferritin_ng_ml': 28.0, 'magnesium_mmol_l': 0.72}"
+          },
+          "training_time": {
+            "type": "string",
+            "title": "Training Time",
+            "default": "17:00"
+          },
+          "sleep_time": {
+            "type": "string",
+            "title": "Sleep Time",
+            "default": "23:00"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "age",
+          "weekly_training_volume_hours"
+        ],
+        "title": "SupplementAssessmentCreate"
+      },
+      "SupplementAssessmentRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "assessed_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessed By"
+          },
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "sport_type": {
+            "type": "string",
+            "title": "Sport Type"
+          },
+          "weekly_training_volume_hours": {
+            "type": "number",
+            "title": "Weekly Training Volume Hours"
+          },
+          "athletic_goal": {
+            "$ref": "#/components/schemas/AthleticGoal"
+          },
+          "current_diet_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Diet Summary"
+          },
+          "current_supplements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Current Supplements"
+          },
+          "allergies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allergies"
+          },
+          "medications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Medications"
+          },
+          "health_conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Health Conditions"
+          },
+          "blood_tests": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Blood Tests"
+          },
+          "recommended_supplements": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Recommended Supplements"
+          },
+          "interactions_detected": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Interactions Detected"
+          },
+          "requires_specialist_review": {
+            "type": "boolean",
+            "title": "Requires Specialist Review"
+          },
+          "specialist_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Specialist Notes"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "age",
+          "sport_type",
+          "weekly_training_volume_hours",
+          "athletic_goal",
+          "current_supplements",
+          "allergies",
+          "medications",
+          "health_conditions",
+          "blood_tests",
+          "recommended_supplements",
+          "interactions_detected",
+          "requires_specialist_review",
+          "created_at"
+        ],
+        "title": "SupplementAssessmentRead"
+      },
+      "SupplementInteractionRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "supplement_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Supplement Id"
+          },
+          "interacts_with": {
+            "type": "string",
+            "title": "Interacts With"
+          },
+          "interaction_type": {
+            "type": "string",
+            "title": "Interaction Type"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/AlertSeverity"
+          },
+          "clinical_note": {
+            "type": "string",
+            "title": "Clinical Note"
+          },
+          "requires_specialist_review": {
+            "type": "boolean",
+            "title": "Requires Specialist Review"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "supplement_id",
+          "interacts_with",
+          "interaction_type",
+          "severity",
+          "clinical_note",
+          "requires_specialist_review"
+        ],
+        "title": "SupplementInteractionRead"
+      },
+      "SupplementRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "name_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ar"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "athletic_goals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Athletic Goals"
+          },
+          "default_timing": {
+            "type": "string",
+            "title": "Default Timing"
+          },
+          "suggested_dose_formula": {
+            "type": "string",
+            "title": "Suggested Dose Formula"
+          },
+          "standard_dose_description": {
+            "type": "string",
+            "title": "Standard Dose Description"
+          },
+          "administration_method": {
+            "type": "string",
+            "title": "Administration Method"
+          },
+          "requires_loading": {
+            "type": "boolean",
+            "title": "Requires Loading"
+          },
+          "loading_protocol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loading Protocol"
+          },
+          "timing_windows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Timing Windows"
+          },
+          "studied_duration": {
+            "type": "string",
+            "title": "Studied Duration"
+          },
+          "caution_conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caution Conditions"
+          },
+          "evidence_grade": {
+            "$ref": "#/components/schemas/EvidenceGrade"
+          },
+          "scientific_references": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Scientific References"
+          },
+          "is_mvp_core": {
+            "type": "boolean",
+            "title": "Is Mvp Core"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "category",
+          "athletic_goals",
+          "default_timing",
+          "suggested_dose_formula",
+          "standard_dose_description",
+          "administration_method",
+          "requires_loading",
+          "timing_windows",
+          "studied_duration",
+          "caution_conditions",
+          "evidence_grade",
+          "scientific_references",
+          "is_mvp_core"
+        ],
+        "title": "SupplementRead"
+      },
+      "TeamCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "club_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 2,
+            "title": "Club Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "default": "Senior"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "default": "DZ"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "club_name"
+        ],
+        "title": "TeamCreate"
+      },
+      "TeamMembershipCreate": {
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "jersey_number": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 99.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jersey Number"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FootballPosition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "team_id",
+          "player_id"
+        ],
+        "title": "TeamMembershipCreate"
+      },
+      "TeamMembershipRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "jersey_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jersey Number"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FootballPosition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "joined_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Joined At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "team_id",
+          "player_id",
+          "is_active",
+          "joined_at"
+        ],
+        "title": "TeamMembershipRead"
+      },
+      "TeamRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "club_name": {
+            "type": "string",
+            "title": "Club Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "coach_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "club_name",
+          "category",
+          "country",
+          "created_at"
+        ],
+        "title": "TeamRead"
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In",
+            "default": 3600
+          },
+          "profile": {
+            "$ref": "#/components/schemas/ProfileRead"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "profile"
+        ],
+        "title": "TokenResponse"
+      },
+      "TrainingPhase": {
+        "type": "string",
+        "enum": [
+          "pre_season",
+          "in_season",
+          "recovery",
+          "off_season"
+        ],
+        "title": "TrainingPhase"
+      },
+      "TrainingSessionCreate": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "session_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Session Date"
+          },
+          "session_type": {
+            "type": "string",
+            "title": "Session Type",
+            "examples": [
+              "Tactical + High Speed Running"
+            ]
+          },
+          "intensity": {
+            "$ref": "#/components/schemas/SessionIntensity",
+            "default": "moderate"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "maximum": 300.0,
+            "exclusiveMinimum": 5.0,
+            "title": "Duration Minutes"
+          },
+          "rpe": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Rpe"
+          },
+          "coach_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "session_type",
+          "duration_minutes",
+          "rpe"
+        ],
+        "title": "TrainingSessionCreate"
+      },
+      "TrainingSessionRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "session_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Session Date"
+          },
+          "session_type": {
+            "type": "string",
+            "title": "Session Type"
+          },
+          "intensity": {
+            "$ref": "#/components/schemas/SessionIntensity"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration Minutes"
+          },
+          "rpe": {
+            "type": "number",
+            "title": "Rpe"
+          },
+          "internal_load_au": {
+            "type": "number",
+            "title": "Internal Load Au"
+          },
+          "coach_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Notes"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "session_date",
+          "session_type",
+          "intensity",
+          "duration_minutes",
+          "rpe",
+          "internal_load_au",
+          "created_at"
+        ],
+        "title": "TrainingSessionRead"
+      },
+      "UserRole": {
+        "type": "string",
+        "enum": [
+          "player",
+          "coach",
+          "specialist",
+          "nutritionist",
+          "admin"
+        ],
+        "title": "UserRole"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VideoAnalysisCreate": {
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "video_url": {
+            "type": "string",
+            "title": "Video Url"
+          },
+          "analysis_type": {
+            "type": "string",
+            "title": "Analysis Type",
+            "default": "biomechanics"
+          },
+          "findings": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Findings"
+          },
+          "coach_feedback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Feedback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player_id",
+          "title",
+          "video_url"
+        ],
+        "title": "VideoAnalysisCreate"
+      },
+      "VideoAnalysisRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "player_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Player Id"
+          },
+          "uploaded_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uploaded By"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "video_url": {
+            "type": "string",
+            "title": "Video Url"
+          },
+          "analysis_type": {
+            "type": "string",
+            "title": "Analysis Type"
+          },
+          "findings": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Findings"
+          },
+          "coach_feedback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coach Feedback"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "player_id",
+          "title",
+          "video_url",
+          "analysis_type",
+          "findings",
+          "recorded_at"
+        ],
+        "title": "VideoAnalysisRead"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "SupabaseBearerJWT": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Supabase Auth JWT token (HS256 signed with SUPABASE_JWT_SECRET)."
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development server"
+    },
+    {
+      "url": "https://api.nutrirecovery.app",
+      "description": "Production API server"
+    }
+  ]
+}

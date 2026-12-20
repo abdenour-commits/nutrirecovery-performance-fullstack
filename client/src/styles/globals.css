@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2a0c16;
+  --color-secondary: #38121e;
+  --color-deep: #220a12;
+  --color-gold: #c5a028;
+  --color-gold-light: #d4af37;
+  --color-muted: #c7b8bd;
+  --color-glass: rgb(45 16 26 / 0.65);
+  --color-line: rgb(255 255 255 / 0.12);
+
+  --font-arabic: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-latin: "Inter", "Montserrat", system-ui, sans-serif;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-arabic);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+}
+
+/* Latin text and numbers inside the RTL page */
+.latin {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.glass {
+  background: var(--color-glass);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.app-bg {
+  background:
+    radial-gradient(55rem 40rem at 100% 100%, rgb(212 175 55 / 0.14), transparent 65%),
+    radial-gradient(48rem 40rem at 12% 38%, rgb(190 30 60 / 0.22), transparent 68%),
+    linear-gradient(180deg, #2a0c16 0%, #2a0c16 60%, #220a12 100%);
+}
+
+.app-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 35%, transparent 80%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
